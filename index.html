@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía Comercial — Perlaviva Joyas</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #fffdf8;
+    --bg-sec: #f7f3ec;
+    --bg-ter: #ede8dd;
+    --text: #1a1714;
+    --text-sec: #6b6356;
+    --border: rgba(0,0,0,0.10);
+    --border-sec: rgba(0,0,0,0.18);
+    --radius: 10px;
+    --radius-lg: 14px;
+    --gold: #b8872a;
+    --gold-bg: #fdf6e8;
+    --gold-border: rgba(184,135,42,0.25);
+    --success-bg: #eaf3de;
+    --success-text: #3b6d11;
+    --success-border: rgba(59,109,17,0.25);
+    --warning-bg: #faeeda;
+    --warning-text: #854f0b;
+    --warning-border: rgba(133,79,11,0.25);
+    --danger-bg: #fcebeb;
+    --danger-text: #a32d2d;
+    --info-bg: #fdf6e8;
+    --info-text: #b8872a;
+    --info-border: rgba(184,135,42,0.25);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1a1510;
+      --bg-sec: #221d16;
+      --bg-ter: #2a231a;
+      --text: #f5edd6;
+      --text-sec: #c4b89a;
+      --border: rgba(255,255,255,0.08);
+      --border-sec: rgba(255,255,255,0.15);
+      --gold: #d4a93f;
+      --gold-bg: #2b200f;
+      --gold-border: rgba(212,169,63,0.25);
+      --success-bg: #173404;
+      --success-text: #c0dd97;
+      --success-border: rgba(192,221,151,0.2);
+      --warning-bg: #412402;
+      --warning-text: #fac775;
+      --warning-border: rgba(250,199,117,0.2);
+      --danger-bg: #501313;
+      --danger-text: #f09595;
+      --info-bg: #2b200f;
+      --info-text: #d4a93f;
+      --info-border: rgba(212,169,63,0.25);
+    }
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg-ter);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  .app {
+    max-width: 680px;
+    margin: 0 auto;
+    background: var(--bg);
+    min-height: 100vh;
+    padding: 0 0 40px;
+  }
+
+  .header {
+    padding: 1.25rem 1.25rem 1rem;
+    border-bottom: 0.5px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+    z-index: 10;
+  }
+
+  .header-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .logo-circle {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--gold-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    border: 1px solid var(--gold-border);
+    flex-shrink: 0;
+  }
+
+  .header-brand { flex: 1; }
+  .header-title { font-size: 16px; font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
+  .header-tagline { font-size: 10px; color: var(--gold); font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; margin-top: 1px; }
+  .header-sub { font-size: 12px; color: var(--text-sec); margin-top: 2px; }
+
+  .header-links {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .header-link {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    color: var(--text-sec);
+    text-decoration: none;
+    padding: 3px 9px;
+    border-radius: 20px;
+    border: 0.5px solid var(--border);
+    background: var(--bg-sec);
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+
+  .header-link:hover { color: var(--gold); border-color: var(--gold-border); background: var(--gold-bg); }
+  .header-link i { font-size: 13px; }
+
+  .stage-nav {
+    display: flex;
+    gap: 6px;
+    padding: 1rem 1.25rem;
+    overflow-x: auto;
+    border-bottom: 0.5px solid var(--border);
+    scrollbar-width: none;
+  }
+  .stage-nav::-webkit-scrollbar { display: none; }
+
+  .stage-btn {
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 0.5px solid var(--border-sec);
+    background: var(--bg);
+    color: var(--text-sec);
+    font-size: 12px;
+    cursor: pointer;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.15s;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .stage-btn.active {
+    background: var(--gold-bg);
+    border-color: var(--gold-border);
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  .stage-btn:hover:not(.active) { background: var(--bg-sec); }
+
+  .content { padding: 1.25rem; }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .signal-card {
+    background: var(--bg-sec);
+    border-radius: var(--radius-lg);
+    padding: 1rem 1.125rem;
+    margin-bottom: 1rem;
+  }
+
+  .signal-card h3 {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-sec);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 10px;
+  }
+
+  .signal-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+
+  .signal-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  .signal-list li i { font-size: 15px; margin-top: 1px; flex-shrink: 0; }
+  .signal-list.success i { color: var(--success-text); }
+  .signal-list.warning i { color: var(--warning-text); }
+  .signal-list.danger i { color: var(--danger-text); }
+
+  .script-block {
+    background: var(--bg);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem 1.125rem;
+    margin-bottom: 10px;
+  }
+
+  .script-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-sec);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .script-label i { font-size: 14px; }
+
+  .script-text {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.7;
+    white-space: pre-line;
+  }
+
+  .copy-btn {
+    margin-top: 10px;
+    padding: 5px 14px;
+    font-size: 12px;
+    border-radius: var(--radius);
+    border: 0.5px solid var(--border-sec);
+    background: var(--bg);
+    color: var(--text-sec);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    width: fit-content;
+    transition: all 0.15s;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .copy-btn:active { transform: scale(0.97); }
+  .copy-btn.copied { color: var(--success-text); border-color: var(--success-border); background: var(--success-bg); }
+
+  .call-box {
+    background: var(--success-bg);
+    border: 0.5px solid var(--success-border);
+    border-radius: var(--radius-lg);
+    padding: 1.125rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .call-box i { font-size: 26px; color: var(--success-text); flex-shrink: 0; margin-top: 2px; }
+  .call-box h3 { font-size: 14px; font-weight: 600; color: var(--success-text); margin-bottom: 4px; }
+  .call-box p { font-size: 13px; color: var(--success-text); opacity: 0.85; }
+
+  .alert-box {
+    background: var(--warning-bg);
+    border: 0.5px solid var(--warning-border);
+    border-radius: var(--radius);
+    padding: 0.75rem 1rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--warning-text);
+    line-height: 1.5;
+  }
+
+  .alert-box i { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 1rem; }
+
+  .mini-card {
+    background: var(--bg-sec);
+    border-radius: var(--radius);
+    padding: 0.85rem 1rem;
+  }
+
+  .mini-card .label { font-size: 11px; color: var(--text-sec); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 5px; }
+  .mini-card .val { font-size: 28px; font-weight: 600; color: var(--text); }
+  .mini-card .val.success { color: var(--success-text); }
+  .mini-card .val.danger { color: var(--danger-text); }
+
+  .add-lead-form { display: flex; gap: 8px; margin-bottom: 1.25rem; flex-wrap: wrap; }
+
+  .add-lead-form input, .add-lead-form select {
+    flex: 1;
+    min-width: 130px;
+    padding: 8px 12px;
+    border: 0.5px solid var(--border-sec);
+    border-radius: var(--radius);
+    background: var(--bg-sec);
+    color: var(--text);
+    font-size: 13px;
+    outline: none;
+  }
+
+  .add-lead-form input:focus, .add-lead-form select:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 2px var(--gold-border);
+  }
+
+  .add-lead-form button {
+    padding: 8px 16px;
+    border-radius: var(--radius);
+    border: 0.5px solid var(--border-sec);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 13px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .add-lead-form button:active { transform: scale(0.97); }
+
+  .tracker-row {
+    display: flex;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 0.5px solid var(--border);
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .tracker-row:last-child { border-bottom: none; }
+
+  .tracker-name { font-size: 14px; font-weight: 500; flex: 1; min-width: 80px; }
+
+  .tracker-stage {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .stage-1 { background: var(--bg-sec); color: var(--text-sec); }
+  .stage-2 { background: var(--info-bg); color: var(--info-text); }
+  .stage-3 { background: var(--warning-bg); color: var(--warning-text); }
+  .stage-4 { background: var(--success-bg); color: var(--success-text); }
+  .stage-5 { background: var(--danger-bg); color: var(--danger-text); }
+
+  .icon-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    border: 0.5px solid var(--border);
+    background: var(--bg);
+    color: var(--text-sec);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .icon-btn:active { transform: scale(0.93); }
+
+  .empty-msg { font-size: 14px; color: var(--text-sec); text-align: center; padding: 2rem 0; }
+
+  /* CONTACTO */
+  .contact-section { margin-bottom: 1.5rem; }
+
+  .contact-section h3 {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-sec);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 10px;
+  }
+
+  .wa-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 14px;
+    border-radius: var(--radius);
+    border: 0.5px solid var(--success-border);
+    background: var(--success-bg);
+    color: var(--success-text);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 8px;
+    transition: opacity 0.15s;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .wa-btn:hover { opacity: 0.8; }
+  .wa-btn i { font-size: 18px; flex-shrink: 0; }
+  .wa-btn .wa-label { flex: 1; line-height: 1.4; }
+  .wa-btn .wa-num { font-size: 11px; opacity: 0.7; font-weight: 400; }
+
+  .location-card {
+    background: var(--gold-bg);
+    border: 0.5px solid var(--gold-border);
+    border-radius: var(--radius-lg);
+    padding: 1.125rem;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+  }
+
+  .location-card i { font-size: 24px; color: var(--gold); flex-shrink: 0; margin-top: 2px; }
+  .location-card h4 { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .location-card p { font-size: 13px; color: var(--text-sec); line-height: 1.5; }
+
+  .social-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .social-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: var(--radius);
+    border: 0.5px solid var(--border-sec);
+    background: var(--bg-sec);
+    color: var(--text-sec);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 500;
+    transition: all 0.15s;
+  }
+
+  .social-btn:hover { color: var(--text); background: var(--bg-ter); }
+  .social-btn i { font-size: 16px; }
+
+  .footer {
+    text-align: center;
+    padding: 1.5rem 1.25rem 0;
+    font-size: 11px;
+    color: var(--text-sec);
+    border-top: 0.5px solid var(--border);
+    margin-top: 1rem;
+  }
+
+  .footer strong { color: var(--gold); }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="header">
+    <div class="header-top">
+      <div class="logo-circle" aria-hidden="true">💎</div>
+      <div class="header-brand">
+        <div class="header-title">Perlaviva Joyas</div>
+        <div class="header-tagline">Eternal Jewels</div>
+        <div class="header-sub">Guía del Comercial · WhatsApp</div>
+      </div>
+    </div>
+    <div class="header-links">
+      <a class="header-link" href="https://wa.me/573042195451" target="_blank" rel="noopener">
+        <i class="ti ti-brand-whatsapp"></i> WhatsApp
+      </a>
+      <a class="header-link" href="https://www.instagram.com/perlavivajoyas/" target="_blank" rel="noopener">
+        <i class="ti ti-brand-instagram"></i> @perlavivajoyas
+      </a>
+      <a class="header-link" href="https://www.tiktok.com/@perlavivajoyas" target="_blank" rel="noopener">
+        <i class="ti ti-brand-tiktok"></i> TikTok
+      </a>
+    </div>
+  </div>
+
+  <nav class="stage-nav" role="tablist">
+    <button class="stage-btn active" onclick="showPanel('etapa1')" role="tab">1 · Primer contacto</button>
+    <button class="stage-btn" onclick="showPanel('etapa2')" role="tab">2 · Calificación</button>
+    <button class="stage-btn" onclick="showPanel('etapa3')" role="tab">3 · Interés genuino</button>
+    <button class="stage-btn" onclick="showPanel('etapa4')" role="tab">4 · Llamada de cierre</button>
+    <button class="stage-btn" onclick="showPanel('seguimiento')" role="tab">5 · Seguimiento</button>
+    <button class="stage-btn" onclick="showPanel('tracker')" role="tab">📋 Mis leads</button>
+    <button class="stage-btn" onclick="showPanel('contacto')" role="tab">📍 Contacto</button>
+  </nav>
+
+  <div class="content">
+
+    <!-- ETAPA 1 -->
+    <div id="etapa1" class="panel active">
+      <div class="signal-card">
+        <h3>¿Qué hacer cuando llega un mensaje nuevo?</h3>
+        <ul class="signal-list success">
+          <li><i class="ti ti-clock"></i> Responder en menos de 5 minutos. La velocidad es la diferencia entre una venta y un lead perdido.</li>
+          <li><i class="ti ti-user-check"></i> Preguntar el nombre si no aparece en el perfil.</li>
+          <li><i class="ti ti-heart"></i> Tono cálido y personal. No copiar y pegar genérico.</li>
+        </ul>
+      </div>
+      <div class="script-block">
+        <div class="script-label"><i class="ti ti-message-circle"></i> Mensaje de bienvenida</div>
+        <p class="script-text">¡Hola [nombre]! 💎 Qué bueno que nos escribiste. Soy [tu nombre], asesora de Perlaviva.
+
+¿Estás buscando algo en especial o quieres ver lo que tenemos disponible ahora?</p>
+        <button class="copy-btn" onclick="copyText(this)"><i class="ti ti-copy"></i> Copiar mensaje</button>
+      </div>
+      <div class="script-block">
+        <div class="script-label"><i class="ti ti-message-circle"></i> Si pregunta por un producto específico</div>
+        <p class="script-text">¡Claro que sí! Tenemos [producto] y te cuento las opciones.
+
+Para mostrarte exactamente lo que te queda perfecto, ¿me dices si es para ti o es un regalo?</p>
+        <button class="copy-btn" onclick="copyText(this)"><i class="ti ti-copy"></i> Copiar mensaje</button>
+      </div>
+      <div class="script-block">
+        <div class="script-label"><i class="ti ti-sparkles"></i> Si pregunta precio sin contexto</div>
+        <p class="script-text">¡Tenemos opciones desde precios muy accesibles! Todo es oro de 18k, así que la calidad siempre está garantizada.
+
+¿Me cuentas qué pieza te interesa? Así te doy el precio exacto y te muestro opciones.</p>
+        <button class="copy-btn" onclick="copyText(this)"><i class="ti ti-copy"></i> Copiar mensaje</button>
+      </div>
+    </div>
+
+    <!-- ETAPA 2 -->
+    <div id="etapa2" class="panel">
+      <div class="signal-card">
+        <h3>Señales de alguien que sí va a comprar</h3>
+        <ul class="signal-list success">
+          <li><i class="ti ti-check"></i> Pregunta por precio sin que le hayas ofrecido nada.</li>
+          <li><i class="ti ti-check"></i> Menciona una ocasión: cumpleaños, aniversario, regalo.</li>
+          <li><i class="ti ti-check"></i> Pide fotos adicionales o más detalles del producto.</li>
+          <li><i class="ti ti-check"></i> Pregunta por tiempos de entrega o disponibilidad.</li>
+          <li><i class="ti ti-check"></i> Dice "me encanta" o "qué bonito".</li>
+        </ul>
+      </div>
+      <div class="signal-card">
+        <h3>Señales de alguien que solo está mirando</h3>
+        <ul class="signal-list warning">
+          <li><i class="ti ti-minus"></i> Respuestas de una sola palabra: "ok", "ajá".</li>
+          <li><i class="ti ti-minus"></i> Pide el catálogo completo sin especificar nada.</li>
+          <li><i class="ti ti-minus"></i> "Más adelante" o "lo voy pensando" sin preguntar más.</li>
+        </ul>
+      </div>
+      <div class="script-block">
+        <div class="script-label"><i class="ti ti-help-circle"></i> Pregunta para calificar</div>
+        <p class="script-text">¿Para qué ocasión lo estás buscando? Así te muestro lo que mejor te funciona y no te mando cosas que no van.</p>
+        <button class="copy-btn" onclick="copyText(this)"><i class="ti ti-copy"></i> Copiar mensaje</button>
+      </div>
+      <div class="script-block">
+        <div class="script-label"><i class="ti ti-help-circle"></i> Si pide "el catálogo completo"</div>
+        <p class="script-text">¡Con gusto! Para mandarte lo más relevante y no abrumarte con fotos, ¿qué tipo de joya buscas? Por ejemplo: cadenas, aretes, anillos, pulseras…</p>
+        <button class="copy-btn" onclick="copyText(this)"><i class="ti ti-copy"></i> Copiar mensaje</button>
+      </div>
+    </div>
+
+    <!-- ETAPA 3 -->
+    <div id="etapa3" class="panel">
+      <div class="call-box">
+        <i class="ti ti-phone-call"></i>
+        <div>
+          <h3>¡Atención! Este lead está listo para llamada</h3>
+          <p>Cuando ves 2 o más señales de interés genuino, deja de chatear. Propón la llamada ahora.</p>
+        </div>
+      </div>
+      <div class="signal-card">
+        <h3>Señales de interés genuino (pasar a llamada)</h3>
+        <ul class="signal-list success">
+          <li><i class="ti ti-star"></i> Pregunta por precio Y por forma de pago.</li>
+          <li><i class="ti ti-star"></i> Dice que lo quiere para una fecha específica.</li>
+          <li><i class="ti ti-star"></i> Pregunta si hay envío o si puede recoger en el local.</li>
+          <li><i class="ti ti-star"></i> Comparte foto de referencia de lo que quiere.</li>
+          <li><i class="ti ti-star"></i> Pide garantía o pregunta por el material (oro 18k, etc.).</li>
+        </ul>
+      </div>
+      <div class="script-block">
+        <div class="script-label"><i class="ti ti-phone"></i> Proponer la llamada — opción A (suave)</div>
+        <p class="script-text">Mira, te cuento algo: por chat a veces se enreda explicar bien los detalles y no quiero que te pierdas de algo que te puede encantar.
+
+¿Te llamo en 5 minutos? Te explico todo rapidísimo y resolvemos en la llamada.</p>
+        <button class="copy-btn" onclick="copyText(this)"><i class="ti ti-copy"></i> Copiar mensaje</button>
+      </div>
+      <div class="script-block">
+        <div class="script-label"><i class="ti ti-phone"></i> Proponer la llamada — opción B (directa)</div>
+        <p class="script-text">¿Tienes 5 minutos ahora? Te llamo y en un momento resolvemos todo: precio, diseño y cómo te lo hacemos llegar.</p>
+        <button class="copy-btn" onclick="copyText(this)"><i class="ti ti-copy"></i> Copiar mensaje</button>
+      </div>
+      <div class="alert-box">
+        <i class="ti ti-alert-triangle"></i>
+        No sigas mandando fotos y precios por chat si el cliente ya mostró interés real. Cada mensaje extra sin llamada es una oportunidad de que se enfríe.
+      </div>
+    </div>
+
+    <!-- ETAPA 4 -->
+    <div id="etapa4" class="panel">
+      <div class="signal-card">
+        <h3>Antes de la llamada — prepara estos datos</h3>
+        <ul class="signal-list success">
+          <li><i class="ti ti-check"></i> ¿Qué producto preguntó? Tenerlo a mano para describir bien.</li>
+          <li><i class="ti ti-check"></i> Precio exacto y si hay variaciones (tejido, tamaño, gramaje).</li>
+          <li><i class="ti ti-check"></i> Opciones de pago disponibles.</li>
+          <li><i class="ti ti-check"></i> Tiempo de entrega o disponibilidad inmediata.</li>
+          <li><i class="ti ti-check"></i> Si aplica envío o solo retiro en C.C. Punto 14, Cali.</li>
+        </ul>
+      </div>
+      <div class="script-block">
+        <div class="script-label"><i class="ti ti-phone-incoming"></i> Apertura de llamada</div>
+        <p class="script-text">¡Hola [nombre], soy [tu nombre] de Perlaviva Joyas, ¿cómo estás?
+
+Te llamo porque me escribiste por lo de [producto] y quería contarte bien las opciones, ¿tienes un momento?</p>
+        <button class="copy-btn" onclick="copyText(this)"><i class="ti ti-copy"></i> Copiar mensaje</button>
+      </div>
+      <div class="script-block">
+        <div class="script-label"><i class="ti ti-currency-dollar"></i> Cuando pregunta el precio</div>
+        <p class="script-text">[Producto] está en [precio]. Y lo bueno es que [beneficio clave: es oro 18k / diseño exclusivo / te la personalizamos].
+
+¿Quieres que te lo separemos hoy mismo?</p>
+        <button class="copy-btn" onclick="copyText(this)"><i class="ti ti-copy"></i> Copiar mensaje</button>
+      </div>
+      <div class="script-block">
+        <div class="script-label"><i class="ti ti-arrows-right-left"></i> Objeción: "está caro"</div>
+        <p class="script-text">Te entiendo. Lo que sí te puedo decir es que es oro de 18k — te va a durar muchísimo tiempo y no te va a dar problemas de alergia ni decoloración.
+
+¿Qué presupuesto tienes en mente? Vemos si tenemos algo que te funcione.</p>
+        <button class="copy-btn" onclick="copyText(this)"><i class="ti ti-copy"></i> Copiar mensaje</button>
+      </div>
+      <div class="script-block">
+        <div class="script-label"><i class="ti ti-check"></i> Cierre</div>
+        <p class="script-text">Perfecto, entonces te confirmamos [producto] por [precio]. Te mando los datos de pago al WhatsApp ahorita mismo y listo, queda apartado.
+
+¿A qué nombre hacemos el pedido?</p>
+        <button class="copy-btn" onclick="copyText(this)"><i class="ti ti-copy"></i> Copiar mensaje</button>
+      </div>
+    </div>
+
+    <!-- SEGUIMIENTO -->
+    <div id="seguimiento" class="panel">
+      <div class="alert-box">
+        <i class="ti ti-clock"></i>
+        Si un cliente no responde, no desaparezcas. Tienes 3 intentos antes de marcarlo como frío.
+      </div>
+      <div class="script-block">
+        <div class="script-label"><i class="ti ti-send"></i> Seguimiento 24 horas — tono amable</div>
+        <p class="script-text">Hola [nombre], ¿cómo estás? Solo para saber si pudiste ver lo que te compartí.
+
+Quedé pendiente si tienes alguna duda. 😊</p>
+        <button class="copy-btn" onclick="copyText(this)"><i class="ti ti-copy"></i> Copiar mensaje</button>
+      </div>
+      <div class="script-block">
+        <div class="script-label"><i class="ti ti-send"></i> Seguimiento 72 horas — con gancho</div>
+        <p class="script-text">Hola [nombre], te escribo porque tenemos [nuevo diseño / última unidad / tejido exclusivo] que creo que te puede encantar según lo que me preguntaste.
+
+¿Te cuento? 💎</p>
+        <button class="copy-btn" onclick="copyText(this)"><i class="ti ti-copy"></i> Copiar mensaje</button>
+      </div>
+      <div class="script-block">
+        <div class="script-label"><i class="ti ti-send"></i> Seguimiento final — cierre suave</div>
+        <p class="script-text">Hola [nombre], sé que estás ocupada. Solo te digo que la [pieza] que te gustó todavía está disponible.
+
+Si en algún momento quieres retomar, aquí estoy. ¡Que estés muy bien! 💎</p>
+        <button class="copy-btn" onclick="copyText(this)"><i class="ti ti-copy"></i> Copiar mensaje</button>
+      </div>
+    </div>
+
+    <!-- TRACKER -->
+    <div id="tracker" class="panel">
+      <div class="grid2">
+        <div class="mini-card">
+          <div class="label">Leads activos</div>
+          <div class="val" id="count-active">0</div>
+        </div>
+        <div class="mini-card">
+          <div class="label">Listos para llamada 🔥</div>
+          <div class="val success" id="count-call">0</div>
+        </div>
+      </div>
+      <div class="add-lead-form">
+        <input type="text" id="lead-name" placeholder="Nombre del lead" />
+        <select id="lead-stage">
+          <option value="1">1 · Primer contacto</option>
+          <option value="2">2 · Calificando</option>
+          <option value="3">3 · Interés genuino 🔥</option>
+          <option value="4">4 · Llamada agendada</option>
+          <option value="5">5 · Frío / sin respuesta</option>
+        </select>
+        <button onclick="addLead()"><i class="ti ti-plus"></i> Agregar</button>
+      </div>
+      <div id="leads-list"></div>
+      <p class="empty-msg" id="empty-msg">Agrega tu primer lead arriba para empezar a rastrear.</p>
+    </div>
+
+    <!-- CONTACTO -->
+    <div id="contacto" class="panel">
+      <div class="contact-section">
+        <h3>WhatsApp — Líneas de atención</h3>
+        <a class="wa-btn" href="https://wa.me/573042195451" target="_blank" rel="noopener">
+          <i class="ti ti-brand-whatsapp"></i>
+          <span class="wa-label">Línea principal<br><span class="wa-num">+57 304 219 5451</span></span>
+          <i class="ti ti-chevron-right"></i>
+        </a>
+        <a class="wa-btn" href="https://wa.me/573022566544" target="_blank" rel="noopener">
+          <i class="ti ti-brand-whatsapp"></i>
+          <span class="wa-label">Línea secundaria 1<br><span class="wa-num">+57 302 256 6544</span></span>
+          <i class="ti ti-chevron-right"></i>
+        </a>
+        <a class="wa-btn" href="https://wa.me/573125104835" target="_blank" rel="noopener">
+          <i class="ti ti-brand-whatsapp"></i>
+          <span class="wa-label">Línea secundaria 2<br><span class="wa-num">+57 312 510 4835</span></span>
+          <i class="ti ti-chevron-right"></i>
+        </a>
+        <a class="wa-btn" href="https://wa.me/573132865428" target="_blank" rel="noopener">
+          <i class="ti ti-brand-whatsapp"></i>
+          <span class="wa-label">Línea secundaria 3<br><span class="wa-num">+57 313 286 5428</span></span>
+          <i class="ti ti-chevron-right"></i>
+        </a>
+        <a class="wa-btn" href="https://wa.me/573107332304" target="_blank" rel="noopener">
+          <i class="ti ti-brand-whatsapp"></i>
+          <span class="wa-label">Difusión<br><span class="wa-num">+57 310 733 2304</span></span>
+          <i class="ti ti-chevron-right"></i>
+        </a>
+      </div>
+
+      <div class="location-card">
+        <i class="ti ti-map-pin"></i>
+        <div>
+          <h4>Tienda física — Cali, Colombia</h4>
+          <p>C.C. Punto 14, Local E1-58 / E1-59<br>Carrera 5 No. 14-37, Centro, Cali</p>
+        </div>
+      </div>
+
+      <div class="social-row">
+        <a class="social-btn" href="https://www.instagram.com/perlavivajoyas/" target="_blank" rel="noopener">
+          <i class="ti ti-brand-instagram"></i> Instagram
+        </a>
+        <a class="social-btn" href="https://www.tiktok.com/@perlavivajoyas" target="_blank" rel="noopener">
+          <i class="ti ti-brand-tiktok"></i> TikTok
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <strong>Perlaviva Joyas</strong> · Eternal Jewels · Cali, Colombia
+  </div>
+
+</div>
+
+<script>
+const stageLabels = {1:'Primer contacto',2:'Calificando',3:'Interés genuino 🔥',4:'Llamada agendada',5:'Frío'};
+let leads = JSON.parse(localStorage.getItem('perlaviva_leads') || '[]');
+
+function saveLeads() { localStorage.setItem('perlaviva_leads', JSON.stringify(leads)); }
+
+function showPanel(id) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.stage-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const ids = ['etapa1','etapa2','etapa3','etapa4','seguimiento','tracker','contacto'];
+  const idx = ids.indexOf(id);
+  if (idx >= 0) document.querySelectorAll('.stage-btn')[idx].classList.add('active');
+  if (id === 'tracker') updateTracker();
+}
+
+function copyText(btn) {
+  const text = btn.closest('.script-block').querySelector('.script-text').innerText;
+  navigator.clipboard.writeText(text).catch(() => {
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); document.body.removeChild(ta);
+  });
+  btn.classList.add('copied');
+  btn.innerHTML = '<i class="ti ti-check"></i> Copiado';
+  setTimeout(() => {
+    btn.classList.remove('copied');
+    btn.innerHTML = '<i class="ti ti-copy"></i> Copiar mensaje';
+  }, 1800);
+}
+
+function addLead() {
+  const name = document.getElementById('lead-name').value.trim();
+  const stage = parseInt(document.getElementById('lead-stage').value);
+  if (!name) return;
+  leads.push({ name, stage, time: Date.now() });
+  saveLeads();
+  document.getElementById('lead-name').value = '';
+  updateTracker();
+}
+
+function removeLead(i) { leads.splice(i, 1); saveLeads(); updateTracker(); }
+function advanceStage(i) { if (leads[i].stage < 5) { leads[i].stage++; saveLeads(); updateTracker(); } }
+
+function updateTracker() {
+  const list = document.getElementById('leads-list');
+  const empty = document.getElementById('empty-msg');
+  document.getElementById('count-active').textContent = leads.filter(l => l.stage < 5).length;
+  document.getElementById('count-call').textContent = leads.filter(l => l.stage === 3).length;
+  if (leads.length === 0) { list.innerHTML = ''; empty.style.display = 'block'; return; }
+  empty.style.display = 'none';
+  list.innerHTML = leads.map((l, i) => {
+    const hrs = Math.floor((Date.now() - l.time) / 3600000);
+    const timer = hrs > 0 ? `<span style="font-size:11px;color:var(--danger-text)">${hrs}h sin contacto</span>` : '';
+    const advance = l.stage < 5 ? `<button class="icon-btn" onclick="advanceStage(${i})"><i class="ti ti-arrow-right"></i></button>` : '';
+    return `<div class="tracker-row">
+      <span class="tracker-name">${l.name}</span>
+      ${timer}
+      <span class="tracker-stage stage-${l.stage}">${stageLabels[l.stage]}</span>
+      ${advance}
+      <button class="icon-btn" onclick="removeLead(${i})"><i class="ti ti-x"></i></button>
+    </div>`;
+  }).join('');
+}
+
+updateTracker();
+</script>
+</body>
+</html>
